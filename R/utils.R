@@ -121,8 +121,10 @@ map_timepoints_int = function(x, timepoints_to_int=list(), timepoints=get_timepo
   names(timepoints) = as.character(timepoints)
 
   suppressMessages( expr = {
-    if (!purrr::is_empty(get_tp_to_int(x)[names(timepoints)]))
-      return(get_tp_to_int(x)[names(timepoints)])
+    if (!purrr::is_empty(get_tp_to_int(x))) {
+      if (!purrr::is_empty(get_tp_to_int(x)[names(timepoints)]))
+        return(get_tp_to_int(x)[names(timepoints)])
+    }
   } )
 
   # if is numeric or integer

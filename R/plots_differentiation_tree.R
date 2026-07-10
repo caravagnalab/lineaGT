@@ -16,14 +16,14 @@ plot_differentiation_tree = function(x,
                                      by_timepoint=F,
                                      clonal=T,
                                      wrap=T,
-                                     timepoints=c(),
+                                     timepoints=get_tp_to_int(x),
+                                     lineages=get_lineages(x),
                                      min_abundance=0) {
 
   highlight = get_highlight(x, highlight=highlight, mutations=clonal)
-  if (purrr::is_empty(timepoints)) timepoints = x %>% get_tp_to_int() %>% names()
   if (length(intersect(timepoints, get_timepoints(x)))==0) return(NULL)
 
-  mrca.df = get_mrca_df(x, edges, highlight, tps=timepoints,
+  mrca.df = get_mrca_df(x, edges, highlight, tps=timepoints, lins=lineages,
                         time_spec=by_timepoint, thr=min_abundance)
 
   if (!by_timepoint)

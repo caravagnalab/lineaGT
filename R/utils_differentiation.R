@@ -1,8 +1,8 @@
 # Function to retrieve a dataframe with infos about each cluster on the differentation tree.
-#
 
-get_mrca_df = function(x, edges, highlight=c(), tps=c(), time_spec=F, thr=0,
-                       thr_freq=0, filter_polyclonal=FALSE, vcn=NULL) {
+get_mrca_df = function(x, edges, highlight=c(), tps=get_tp_to_int(x),
+                       lins=get_lineages(x), time_spec=F, thr=0, thr_freq=0,
+                       filter_polyclonal=FALSE, vcn=NULL) {
   # time_dep : if TRUE -> assume dependency among timepoints, so a cluster is assigned to a branch based on observations across ALL timepoints
   #            if FALSE -> counts the number of clones in each branch at each timepoint, independently on the previous/next timepoints
 
@@ -12,7 +12,6 @@ get_mrca_df = function(x, edges, highlight=c(), tps=c(), time_spec=F, thr=0,
     if (purrr::is_empty(monoclonal)) highlight = c()
     else highlight = get_highlight(x, highlight=monoclonal, mutations=T)
   } else if (purrr::is_empty(highlight)) highlight = get_highlight(x, highlight=monoclonal, mutations=T)
-  if (purrr::is_empty(tps)) tps = x %>% get_tp_to_int()
   if (is.character(tps)) tps = get_tp_to_int(x)[tps]  # take the integer values
 
   # get population sizes and phylogenies (clone tree) for each generation
@@ -21,6 +20,7 @@ get_mrca_df = function(x, edges, highlight=c(), tps=c(), time_spec=F, thr=0,
     dplyr::select(Identity, Generation, Lineage, Population, Frequency, Parent) %>%
     dplyr::filter(Identity %in% highlight) %>%
     dplyr::filter(Generation %in% tps) %>%
+    dplyr::filter(Lineage %in% lins) %>%
     dplyr::mutate(Identity=as.character(Identity)) %>%
     dplyr::arrange(Identity, Lineage, Generation) %>%
 
