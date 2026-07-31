@@ -1,8 +1,8 @@
 # Input formats
 
 ``` r
+
 library(lineaGT)
-#> ✔ Loading ctree, 'Clone trees in cancer'. Support : <https://caravagn.github.io/ctree/>
 #> ✔ Loading VIBER, 'Variational inference for multivariate Binomial mixtures'. Support : <https://caravagn.github.io/VIBER/>
 #> ✔ Loading lineaGT, 'Lineage inference from gene therapy'. Support : <https://caravagnalab.github.io/lineaGT/>
 # library(magrittr)
@@ -30,6 +30,7 @@ longitunal observation and single lineage will be assumed.
 A dataset example is the following:
 
 ``` r
+
 data(cov.df.example)
 cov.df.example
 #> # A tibble: 428 × 4
@@ -67,6 +68,7 @@ The second dataframe requires the following columns:
 A dataframe example is the following:
 
 ``` r
+
 data(vaf.df.example)
 vaf.df.example
 #> # A tibble: 116 × 6

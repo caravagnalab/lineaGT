@@ -1,12 +1,12 @@
 # Plotting functions
 
 ``` r
+
 library(lineaGT)
 #> Warning: replacing previous import 'cli::num_ansi_colors' by
 #> 'crayon::num_ansi_colors' when loading 'VIBER'
 #> Warning: replacing previous import 'cli::num_ansi_colors' by
 #> 'crayon::num_ansi_colors' when loading 'easypar'
-#> ✔ Loading ctree, 'Clone trees in cancer'. Support : <https://caravagn.github.io/ctree/>
 #> Warning: replacing previous import 'crayon::%+%' by 'ggplot2::%+%' when loading
 #> 'VIBER'
 #> ✔ Loading VIBER, 'Variational inference for multivariate Binomial mixtures'. Support : <https://caravagn.github.io/VIBER/>
@@ -16,6 +16,7 @@ library(patchwork)
 ```
 
 ``` r
+
 data(x.example)
 x.example
 #> ── [ lineaGT ]  ──────────────────────────────────────────────────── Python:  ──
@@ -43,6 +44,7 @@ the function
 .
 
 ``` r
+
 plot_mixture_weights(x.example)
 ```
 
@@ -62,6 +64,7 @@ modeled as independent, therefore each dimension corresponds to a
 combination of time-point and lineage.
 
 ``` r
+
 plots = plot_scatter_density(x.example)
 #> Warning: `aes_string()` was deprecated in ggplot2 3.0.0.
 #> ℹ Please use tidy evaluation idioms with `aes()`.
@@ -87,6 +90,7 @@ The option `single_plot` returns the density of the whole mixture
 grouped by lineage and time-point.
 
 ``` r
+
 marginals = plot_marginal(x.example)
 marginals_mixture = plot_marginal(x.example, single_plot=T)
 patchwork::wrap_plots(marginals / marginals_mixture)
@@ -103,6 +107,7 @@ the options `which=c("frac","pop")` corresponding to the absolule
 population abundance and the relative fraction, respectively.
 
 ``` r
+
 mp1 = plot_mullerplot(x.example, which="frac")
 mp2 = plot_mullerplot(x.example, which="pop")
 patchwork::wrap_plots(mp1, mp2, ncol=1)
@@ -115,6 +120,7 @@ originated within each population will be reported as well in the
 mullerplot.
 
 ``` r
+
 mp1 = plot_mullerplot(x.example, which="frac", mutations=T)
 mp2 = plot_mullerplot(x.example, which="pop", mutations=T)
 patchwork::wrap_plots(mp1, mp2, ncol=1)
@@ -127,6 +133,7 @@ monitor the growth of subpopulations, through the argument
 `single_clone`.
 
 ``` r
+
 plot_mullerplot(x.example, highlight="C4", mutations=T, single_clone=T)
 ```
 
@@ -139,12 +146,14 @@ abundance values might be readjusted according to the estimated number
 of populations in each clusters.
 
 ``` r
+
 estimate_n_pops(x.example)
 #> C0 C1 C2 C3 C4 C5 C6 C7 
 #>  1  2  1  1  2  1  1  1
 ```
 
 ``` r
+
 plot_mullerplot(x.example, which="frac", mutations=T, estimate_npops=T)
 ```
 
@@ -158,6 +167,7 @@ can be used to visualize the behaviour of mutations variant allele
 frequencies over time for each subclone.
 
 ``` r
+
 plot_vaf_time(x.example)
 #> Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
 #> ℹ Please use `linewidth` instead.
@@ -177,6 +187,7 @@ For each cluster of ISs, the function
 reports the estimated phylogenetic tree.
 
 ``` r
+
 plot_phylogeny(x.example)
 #> $C0
 ```
@@ -209,6 +220,7 @@ with the highest likelihood.
 Both regressions can be inspected setting `show_best=F` .
 
 ``` r
+
 plot_growth_regression(x.example, show_best=F)
 ```
 
@@ -218,6 +230,7 @@ The same function can be used to show the growth regressions for the
 subclones identified by somatic mutations.
 
 ``` r
+
 plot_growth_regression(x.example, highlight="C4", mutations=T)
 ```
 
@@ -232,6 +245,7 @@ Disabling the `show_best` option, the model with lowest likelihood is
 shown as a dashed line.
 
 ``` r
+
 plot_growth_rates(x.example, show_best=F)
 ```
 

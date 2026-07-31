@@ -6,12 +6,14 @@ The `lineaGT` R package can be installed directly from GitHub using
 `devtools`:
 
 ``` r
+
 devtools::install_github("caravagnalab/lineaGT")
 ```
 
 Once installed, load the package in your R session:
 
 ``` r
+
 library(lineaGT) 
 ```
 
@@ -29,18 +31,21 @@ following steps.
   [`reticulate`](https://rstudio.github.io/reticulate/reference/install_miniconda.html):
 
 ``` r
+
 install_miniconda(path=miniconda_path(), update=TRUE, force=FALSE)
 ```
 
 - create a new conda environment with Python version 3.10:
 
 ``` r
+
 reticulate::conda_create(envname="lineaGT", python_version="3.8")
 ```
 
 - activate the new conda environment within the current R session:
 
 ``` r
+
 reticulate::use_condaenv("lineaGT")
 ```
 
@@ -48,6 +53,7 @@ reticulate::use_condaenv("lineaGT")
   environment:
 
 ``` r
+
 reticulate::conda_install(envname="lineaGT", packages="pylineaGT", pip=TRUE)
 ```
 
@@ -60,6 +66,7 @@ functions, make sure that the correct conda environment is active so
 that the `pylineaGT` module can be accessed:
 
 ``` r
+
 reticulate::use_condaenv("lineaGT")
 ```
 
@@ -68,6 +75,7 @@ which allows you to explicitly pass the imported Python module. This
 ensures that the correct version of `pylineaGT` is used.
 
 ``` r
+
 reticulate::use_condaenv("lineaGT")
 py = reticulate::import("pylineaGT")
 x = fit(..., py=py)
