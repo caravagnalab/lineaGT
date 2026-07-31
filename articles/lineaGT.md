@@ -35,7 +35,7 @@ following steps.
 install_miniconda(path=miniconda_path(), update=TRUE, force=FALSE)
 ```
 
-- create a new conda environment with Python version 3.10:
+- create a new conda environment with Python version 3.8:
 
 ``` r
 

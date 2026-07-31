@@ -98,9 +98,9 @@ x = fit(
 #> ✔ VIBER fit completed in 0.03 mins (status: converged)
 #> ℹ Starting clustering of clone C0 mutations
 #> ── [ VIBER ] My VIBER model n = 3 (w = 4 dimensions). Fit with k = 3 clusters. ─
-#> ℹ Starting clustering of clone C0 mutations• Clusters: π = 67% [C3] and 33% [C1], with π > 0.
-#> ℹ Starting clustering of clone C0 mutations• Binomials: θ = <0.09, 0.19, 0.01, 0> [C3] and <0.01, 0.36, 0.03, 0.4> [C1].
-#> ℹ Starting clustering of clone C0 mutationsℹ Score(s): ELBO = -1461.851. Fit converged in 6 steps, ε = 1e-10.
+#> ℹ Starting clustering of clone C0 mutations• Clusters: π = 67% [C3] and 33% [C2], with π > 0.
+#> ℹ Starting clustering of clone C0 mutations• Binomials: θ = <0.09, 0.19, 0.01, 0> [C3] and <0.01, 0.36, 0.03, 0.4> [C2].
+#> ℹ Starting clustering of clone C0 mutationsℹ Score(s): ELBO = -1461.818. Fit converged in 6 steps, ε = 1e-10.
 #> ℹ Starting clustering of clone C0 mutations✔ Reduced to k = 2 (from 3) selecting VIBER cluster(s) with π > 0.166666666666667, and Binomial p > 0 in w > 0 dimension(s).
 #> ℹ Starting clustering of clone C0 mutations✔ Starting clustering of clone C0 mutations ... done
 #> 
@@ -110,7 +110,7 @@ x = fit(
 #> # A tibble: 3 × 8
 #>   cluster   t1.l1 t2.l1  t1.l2 t2.l2 nMuts is.clonal is.driver
 #>   <chr>     <dbl> <dbl>  <dbl> <dbl> <dbl> <lgl>     <lgl>    
-#> 1 S1      0.00684 0.362 0.0286 0.396     1 FALSE     FALSE    
+#> 1 S1      0.00681 0.362 0.0286 0.396     1 FALSE     FALSE    
 #> 2 S2      0.0856  0.190 0      0         2 FALSE     TRUE     
 #> 3 C0      1       1     1      1         1 TRUE      FALSE
 #> ✔ Trees per region 1, 2, 1, 1
@@ -126,32 +126,31 @@ x = fit(
 #> ℹ Input n = 8, with k < 8. Dirichlet concentration α = 1e-06.
 #> ℹ Starting clustering of clone C1 mutationsℹ Beta (a_0, b_0) = (1, 1); q_i = prior. Optimise: ε = 1e-10 or 5000 steps, r = 10 starts.
 #> ℹ Starting clustering of clone C1 mutations
-#> ✔ VIBER fit completed in 0.04 mins (status: converged)
+#> ✔ VIBER fit completed in 0.03 mins (status: converged)
 #> ℹ Starting clustering of clone C1 mutations
 #> ── [ VIBER ] My VIBER model n = 8 (w = 4 dimensions). Fit with k = 8 clusters. ─
-#> ℹ Starting clustering of clone C1 mutations• Clusters: π = 25% [C3], 25% [C5], 25% [C6], and 25% [C8], with π > 0.
-#> ℹ Starting clustering of clone C1 mutations• Binomials: θ = <0, 0.08, 0.01, 0.15> [C3], <0, 0.14, 0.01, 0> [C5], <0.18, 0,
-#> 0.01, 0> [C6], and <0.31, 0, 0.01, 0.27> [C8].
-#> ℹ Starting clustering of clone C1 mutationsℹ Score(s): ELBO = -4567.664. Fit converged in 9 steps, ε = 1e-10.
-#> ℹ Starting clustering of clone C1 mutations✔ Reduced to k = 4 (from 8) selecting VIBER cluster(s) with π > 0.0625, and Binomial p > 0 in w > 0 dimension(s).
+#> ℹ Starting clustering of clone C1 mutations• Clusters: π = 50% [C3], 25% [C5], and 25% [C6], with π > 0.
+#> ℹ Starting clustering of clone C1 mutations• Binomials: θ = <0, 0.1, 0.01, 0.1> [C3], <0.18, 0, 0.01, 0> [C5], and <0.31,
+#> 0, 0.01, 0.27> [C6].
+#> ℹ Starting clustering of clone C1 mutationsℹ Score(s): ELBO = -4626.662. Fit converged in 8 steps, ε = 1e-10.
+#> ℹ Starting clustering of clone C1 mutations✔ Reduced to k = 3 (from 8) selecting VIBER cluster(s) with π > 0.0625, and Binomial p > 0 in w > 0 dimension(s).
 #> ℹ Starting clustering of clone C1 mutations✔ Starting clustering of clone C1 mutations ... done
 #> 
 #> ℹ Fitting model to cluster mutationsℹ Starting phylogeny inference of clone C1
 #>  [ ctree ~ clone trees generator for C1 ] 
 #> 
-#> # A tibble: 5 × 8
-#>   cluster   t1.l1   t2.l1   t1.l2 t2.l2 nMuts is.clonal is.driver
-#>   <chr>     <dbl>   <dbl>   <dbl> <dbl> <dbl> <lgl>     <lgl>    
-#> 1 S1      0.00161 0.0756  0.0123  0.147     2 FALSE     TRUE     
-#> 2 S2      0.00163 0.142   0       0         2 FALSE     FALSE    
-#> 3 S3      0.184   0.00280 0       0         2 FALSE     FALSE    
-#> 4 S4      0.314   0.00281 0.00862 0.271     2 FALSE     FALSE    
-#> 5 C1      1       1       1       1         1 TRUE      FALSE
-#> ✔ Trees per region 2, 2, 1, 2
-#> ℹ Starting phylogeny inference of clone C1ℹ Total 6 tree structures - search is exahustive
+#> # A tibble: 4 × 8
+#>   cluster    t1.l1   t2.l1   t1.l2  t2.l2 nMuts is.clonal is.driver
+#>   <chr>      <dbl>   <dbl>   <dbl>  <dbl> <dbl> <lgl>     <lgl>    
+#> 1 S1      0.000808 0.102   0.00622 0.0989     4 FALSE     TRUE     
+#> 2 S2      0.184    0.00280 0       0          2 FALSE     FALSE    
+#> 3 S3      0.314    0.00280 0.00867 0.271      2 FALSE     FALSE    
+#> 4 C1      1        1       1       1          1 TRUE      FALSE
+#> ✔ Trees per region 2, 1, 0, 2
+#> ℹ Starting phylogeny inference of clone C1ℹ Total 4 tree structures - search is exahustive
 #> ℹ Starting phylogeny inference of clone C1
 #> ℹ Starting phylogeny inference of clone C1── Ranking trees 
-#> ℹ Starting phylogeny inference of clone C1✔ 6  trees with non-zero score, storing 6
+#> ℹ Starting phylogeny inference of clone C1✔ 4  trees with non-zero score, storing 4
 #> ℹ Starting phylogeny inference of clone C1✔ Starting phylogeny inference of clone C1 ... done
 #> 
 #> ℹ Fitting model to cluster mutationsℹ Starting clustering of clone C4 mutations
@@ -160,46 +159,47 @@ x = fit(
 #> ℹ Input n = 6, with k < 6. Dirichlet concentration α = 1e-06.
 #> ℹ Starting clustering of clone C4 mutationsℹ Beta (a_0, b_0) = (1, 1); q_i = prior. Optimise: ε = 1e-10 or 5000 steps, r = 10 starts.
 #> ℹ Starting clustering of clone C4 mutations
-#> ✔ VIBER fit completed in 0.04 mins (status: converged)
+#> ✔ VIBER fit completed in 0.03 mins (status: converged)
 #> ℹ Starting clustering of clone C4 mutations
 #> ── [ VIBER ] My VIBER model n = 6 (w = 4 dimensions). Fit with k = 6 clusters. ─
-#> ℹ Starting clustering of clone C4 mutations• Clusters: π = 50% [C5], 17% [C2], 17% [C4], and 17% [C6], with π > 0.
-#> ℹ Starting clustering of clone C4 mutations• Binomials: θ = <0.15, 0, 0.01, 0> [C5], <0.19, 0.22, 0.3, 0.2> [C2], <0.36,
-#> 0, 0.02, 0.28> [C4], and <0, 0, 0.02, 0.29> [C6].
-#> ℹ Starting clustering of clone C4 mutationsℹ Score(s): ELBO = -3594.617. Fit converged in 6 steps, ε = 1e-10.
-#> ℹ Starting clustering of clone C4 mutations✔ Reduced to k = 4 (from 6) selecting VIBER cluster(s) with π > 0.0833333333333333, and Binomial p > 0 in w > 0 dimension(s).
+#> ℹ Starting clustering of clone C4 mutations• Clusters: π = 33% [C2], 17% [C1], 17% [C4], 17% [C5], and 17% [C6], with π >
+#> 0.
+#> ℹ Starting clustering of clone C4 mutations• Binomials: θ = <0.22, 0, 0.01, 0> [C2], <0.36, 0, 0.02, 0.28> [C1], <0.19,
+#> 0.22, 0.3, 0.2> [C4], <0, 0, 0.02, 0.29> [C5], and <0, 0, 0.02, 0> [C6].
+#> ℹ Starting clustering of clone C4 mutationsℹ Score(s): ELBO = -3580.955. Fit converged in 8 steps, ε = 1e-10.
+#> ℹ Starting clustering of clone C4 mutations✔ Reduced to k = 5 (from 6) selecting VIBER cluster(s) with π > 0.0833333333333333, and Binomial p > 0 in w > 0 dimension(s).
 #> ℹ Starting clustering of clone C4 mutations✔ Starting clustering of clone C4 mutations ... done
 #> 
 #> ℹ Fitting model to cluster mutationsℹ Starting phylogeny inference of clone C4
 #>  [ ctree ~ clone trees generator for C4 ] 
 #> 
-#> # A tibble: 5 × 8
+#> # A tibble: 6 × 8
 #>   cluster t1.l1   t2.l1  t1.l2 t2.l2 nMuts is.clonal is.driver
 #>   <chr>   <dbl>   <dbl>  <dbl> <dbl> <dbl> <lgl>     <lgl>    
-#> 1 S1      0.192 0.222   0.296  0.198     1 FALSE     FALSE    
-#> 2 S2      0.358 0.00474 0.0170 0.275     1 FALSE     FALSE    
-#> 3 S3      0.146 0.00159 0      0         3 FALSE     FALSE    
-#> 4 S4      0     0       0.0186 0.291     1 FALSE     TRUE     
-#> 5 C4      1     1       1      1         1 TRUE      FALSE
-#> ✔ Trees per region 6, 1, 6, 5
-#> ℹ Starting phylogeny inference of clone C4ℹ Total 54 tree structures - search is exahustive
-#> ℹ Starting phylogeny inference of clone C4
-#> ℹ Starting phylogeny inference of clone C4── Ranking trees 
-#> ℹ Starting phylogeny inference of clone C4✔ 33  trees with non-zero score, storing 33
-#> ℹ Starting phylogeny inference of clone C4✔ Starting phylogeny inference of clone C4 ... done
+#> 1 S1      0.358 0.00475 0.0170 0.275     1 FALSE     TRUE     
+#> 2 S2      0.219 0.00238 0      0         2 FALSE     FALSE    
+#> 3 S3      0.192 0.222   0.296  0.198     1 FALSE     FALSE    
+#> 4 S4      0     0       0.0186 0.292     1 FALSE     FALSE    
+#> 5 S5      0     0       0      0         1 FALSE     FALSE    
+#> 6 C4      1     1       1      1         1 TRUE      FALSE
+#> ✔ Trees per region 5, 1, 6, 5
+#> ℹ Starting phylogeny inference of clone C4ℹ Total 48 tree structures - search is exahustive
+#> ℹ Starting phylogeny inference of clone C4✖ Starting phylogeny inference of clone C4 ... failed
 #> 
-#> ℹ Fitting model to cluster mutationsℹ Starting clustering of clone C7 mutations
+#> ℹ Fitting model to cluster mutations
+#> <subscriptOutOfBoundsError in model[var, ]: subscript out of bounds>
+#> ℹ Starting clustering of clone C7 mutations
 #>  [ VIBER - variational fit ] 
 #> 
 #> ℹ Input n = 2, with k < 2. Dirichlet concentration α = 1e-06.
 #> ℹ Starting clustering of clone C7 mutationsℹ Beta (a_0, b_0) = (1, 1); q_i = prior. Optimise: ε = 1e-10 or 5000 steps, r = 10 starts.
 #> ℹ Starting clustering of clone C7 mutations
-#> ✔ VIBER fit completed in 0.03 mins (status: converged)
+#> ✔ VIBER fit completed in 0.02 mins (status: converged)
 #> ℹ Starting clustering of clone C7 mutations
 #> ── [ VIBER ] My VIBER model n = 2 (w = 4 dimensions). Fit with k = 2 clusters. ─
 #> ℹ Starting clustering of clone C7 mutations• Clusters: π = 50% [C1] and 50% [C2], with π > 0.
-#> ℹ Starting clustering of clone C7 mutations• Binomials: θ = <0.4, 0, 0.31, 0.35> [C1] and <0.01, 0.11, 0, 0> [C2].
-#> ℹ Starting clustering of clone C7 mutationsℹ Score(s): ELBO = -1584.528. Fit converged in 6 steps, ε = 1e-10.
+#> ℹ Starting clustering of clone C7 mutations• Binomials: θ = <0.01, 0.11, 0, 0> [C1] and <0.4, 0, 0.31, 0.35> [C2].
+#> ℹ Starting clustering of clone C7 mutationsℹ Score(s): ELBO = -1584.513. Fit converged in 5 steps, ε = 1e-10.
 #> ℹ Starting clustering of clone C7 mutations✔ Starting clustering of clone C7 mutations ... done
 #> 
 #> ℹ Fitting model to cluster mutationsℹ Starting phylogeny inference of clone C7
@@ -208,8 +208,8 @@ x = fit(
 #> # A tibble: 3 × 8
 #>   cluster  t1.l1   t2.l1 t1.l2 t2.l2 nMuts is.clonal is.driver
 #>   <chr>    <dbl>   <dbl> <dbl> <dbl> <dbl> <lgl>     <lgl>    
-#> 1 S1      0.396  0.00235 0.308 0.348     1 FALSE     TRUE     
-#> 2 S2      0.0105 0.112   0     0         1 FALSE     FALSE    
+#> 1 S1      0.0104 0.112   0     0         1 FALSE     FALSE    
+#> 2 S2      0.396  0.00235 0.308 0.348     1 FALSE     TRUE     
 #> 3 C7      1      1       1     1         1 TRUE      FALSE
 #> ✔ Trees per region 2, 1, 1, 1
 #> ℹ Starting phylogeny inference of clone C7ℹ Total 2 tree structures - search is exahustive
