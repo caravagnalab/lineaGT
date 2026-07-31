@@ -42,7 +42,7 @@ This can be done from R using the `reticulate` package through the following ste
 install_miniconda(path=miniconda_path(), update=TRUE, force=FALSE)
 ```
 
-- create a new conda environment with Python version 3.10:
+- create a new conda environment with Python version 3.8:
 
 ```{r}
 reticulate::conda_create(envname="lineaGT", python_version="3.8")
