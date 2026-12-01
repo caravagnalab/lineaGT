@@ -25,7 +25,7 @@ jobs:
 
       - name: Install Python dependencies for the vignettes
         run: |
-          python -m pip install pylineaGT==1.0.3
+          python -m pip install pylineaGT==1.0.2
           echo "RETICULATE_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
 
       - uses: r-lib/actions/setup-pandoc@v2
