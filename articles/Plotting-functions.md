@@ -19,7 +19,7 @@ library(patchwork)
 
 data(x.example)
 x.example
-#> ── [ lineaGT ]  ──────────────────────────────────────────────────── Python:  ──
+#> ── [ lineaGT ]  ─── Python: /opt/hostedtoolcache/Python/3.8.18/x64/bin/python ──
 #> → Lineages: l1 and l2.
 #> → Timepoints: t1 and t2.
 #> → Number of Insertion Sites: 66.
