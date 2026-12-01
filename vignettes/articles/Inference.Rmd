@@ -11,7 +11,7 @@ knitr::opts_chunk$set(
 
 `lineaGT` Bayesian models are implemented in Python using the Pyro probabilistic programming language and thus require a working Python programme and `pylineaGT` package. We recommend reading the [Get Started](https://caravagnalab.github.io/lineaGT/articles/lineaGT.html) article to correctly install the Python package.
 
-```{r, collapse=TRUE}
+```{r, collapse=TRUE, eval=FALSE}
 reticulate::conda_create(envname="lineaGT", python_version="3.8")
 reticulate::use_condaenv("lineaGT")
 reticulate::conda_install(envname="lineaGT", packages="pylineaGT", pip=TRUE)
@@ -23,7 +23,9 @@ Remember to load the new environment in order to have the `pylineaGT` module acc
 ```{r setup}
 library(lineaGT)
 library(magrittr)
-reticulate::use_condaenv("lineaGT")
+if (!nzchar(Sys.getenv("RETICULATE_PYTHON"))) {
+  reticulate::use_condaenv("lineaGT", required = TRUE)
+}
 ```
 
 The coverage dataset can be filtered calling the `filter_dataset()` function.
