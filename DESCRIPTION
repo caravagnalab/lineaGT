@@ -8,11 +8,13 @@ Authors@R: c(
     person("Elena", "Buscaroli", role=c("aut", "cre"), email="ele.buscaroli@gmail.com"),
     person("Giulio", "Caravagna", role=c("aut"), email="gcaravagn@gmail.com")
     )
-Description: This package provides algorithms for multi-lineage inference from 
-  vector integration sites and somatic mutations during gene therapy. The package
-  acts as an interface, implemented through reticulate, to the pyLineaGT Python 
-  package that provides the main inference algorithms; this package also provides
-  visualisation and data input/output functions.
+Description: lineaGT reconstructs cell lineages after gene therapy from
+    longitudinal measurements of vector integration sites and somatic mutations.
+    It groups integration sites to identify populations descended from the same
+    haematopoietic stem cell and uses somatic mutations to resolve
+    subpopulations within those clones. The R package exposes the inference
+    routines in pyLineaGT and provides functions for data handling and
+    visualisation.
 License: GNU
 Encoding: UTF-8
 LazyData: true
